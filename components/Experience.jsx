@@ -74,7 +74,8 @@ export default function Experience() {
   return (
     <section id="experience" className="py-24" style={{ background: "var(--bg-alt)" }}>
       <div className="max-w-5xl mx-auto px-6 md:px-10">
-        <SectionHeading index="02" label="Where I've worked" title="Experience" headingRef={headingRef} />
+        <SectionHeading index="02" label="Where I've worked" title="Experience" headingRef={headingRef}
+          animal="elephant" caption="The elephant carried heavy loads and never forgot a lesson." />
         <div className="relative timeline-track space-y-6">
           {experience.map((job, i) => (
             <TimelineItem key={job.id} job={job} index={i} />

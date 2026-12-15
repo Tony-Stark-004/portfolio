@@ -33,7 +33,8 @@ export default function Education() {
   return (
     <section id="education" className="py-24">
       <div className="max-w-5xl mx-auto px-6 md:px-10">
-        <SectionHeading index="05" label="Academic background" title="Education" headingRef={headingRef} />
+        <SectionHeading index="05" label="Academic background" title="Education" headingRef={headingRef}
+          animal="deer" caption="The deer stayed alert, and kept on learning." />
         <div className="grid gap-4">
           {education.map((item, i) => (
             <EduCard key={item.id} item={item} index={i} />

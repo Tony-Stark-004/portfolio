@@ -12,7 +12,8 @@ export default function Projects() {
     <section id="projects" className="py-24">
       <div className="max-w-5xl mx-auto px-6 md:px-10">
 
-        <SectionHeading index="03" label="What I've built" title="Projects" headingRef={headingRef} />
+        <SectionHeading index="03" label="What I've built" title="Projects" headingRef={headingRef}
+          animal="tiger" caption="The tiger built in silence, with focus and strength." />
 
         {/* Cards */}
         <div className="space-y-6">

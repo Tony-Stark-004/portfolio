@@ -31,7 +31,8 @@ export default function Skills() {
   return (
     <section id="skills" className="py-24" style={{ background: "var(--bg-alt)" }}>
       <div className="max-w-5xl mx-auto px-6 md:px-10">
-        <SectionHeading index="04" label="What I work with" title="Skills" headingRef={headingRef} />
+        <SectionHeading index="04" label="What I work with" title="Skills" headingRef={headingRef}
+          animal="monkey" caption="The monkey leapt from branch to branch, tool to tool." />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {skillGroups.map((group, i) => (
             <SkillGroup key={group.label} group={group} index={i} />

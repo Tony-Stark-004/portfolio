@@ -14,7 +14,8 @@ export default function About() {
   return (
     <section id="about" className="py-24">
       <div className="max-w-5xl mx-auto px-6 md:px-10">
-        <SectionHeading index="01" label="Who I am" title="About" headingRef={headingRef} />
+        <SectionHeading index="01" label="Who I am" title="About" headingRef={headingRef}
+          animal="peacock" caption="At dawn, the peacock danced, and the journey began." />
 
         <div className="grid md:grid-cols-2 gap-12 items-start">
           <div ref={textRef} className="reveal space-y-4 text-[15px] leading-relaxed" style={{ color: "var(--text-2)" }}>

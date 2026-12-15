@@ -5,6 +5,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { profile } from "@/data/profile";
 import { MailIcon, CopyIcon, CheckIcon, DownloadIcon, LinkedInIcon } from "@/components/icons";
 import EmailButton, { gmailComposeUrl } from "@/components/EmailButton";
+import JungleScene from "@/components/JungleScene";
 
 export default function Contact() {
   const ref = useScrollReveal();
@@ -28,6 +29,10 @@ export default function Contact() {
           className="reveal card relative overflow-hidden p-8 md:p-12 text-center"
         >
           <div className="hero-glow" style={{ top: "-320px", right: "auto", left: "50%", transform: "translateX(-50%)" }} aria-hidden="true" />
+
+          <div className="relative flex justify-center mb-2">
+            <JungleScene animal="birds" align="center" caption="And the birds flew home with a message. Will you reply?" />
+          </div>
 
           <p className="relative font-mono text-[11px] tracking-[0.16em] uppercase mb-4">
             <span className="text-brand">06</span>
