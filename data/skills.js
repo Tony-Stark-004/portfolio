@@ -1,37 +1,45 @@
+// Skills in `coreSkills` are highlighted on the page.
+export const coreSkills = new Set([
+  "Core Java", "Spring Boot", "Microservices", "Hibernate", "Kafka",
+  "PostgreSQL", "Redis", "AWS (EC2, S3, ECR, SQS)", "Docker",
+]);
+
 export const skillGroups = [
   {
     label: "Languages",
-    skills: ["Java", "Python", "JavaScript", "TypeScript", "SQL"],
+    skills: ["Core Java", "JavaScript", "TypeScript", "SQL"],
   },
   {
-    label: "Frameworks",
+    label: "Backend",
     skills: [
-      "Spring Boot", "Spring Framework", "Spring Cloud",
-      "Spring Security", "Spring AI", "Hibernate", "React", "Next.js",
+      "Spring Boot", "Spring MVC", "Spring Data JPA", "Hibernate",
+      "Spring Cloud", "Spring Security", "Spring AI", "Node.js", "Express.js",
     ],
   },
   {
-    label: "Databases",
-    skills: ["PostgreSQL", "MongoDB", "Redis", "pgvector"],
+    label: "Data & Messaging",
+    skills: ["PostgreSQL", "MongoDB", "Redis", "Kafka", "RabbitMQ"],
   },
   {
     label: "Cloud & DevOps",
-    skills: ["AWS (EC2, S3, ECR, SQS)", "Kubernetes (basic)", "Docker", "Jenkins", "CI/CD"],
+    skills: ["AWS (EC2, S3, ECR, SQS)", "Docker", "Jenkins", "CI/CD", "Linux"],
   },
   {
-    label: "Tools",
-    skills: [
-      "IntelliJ IDEA", "VS Code", "Git", "GitHub",
-      "Postman", "Maven", "Swagger / OpenAPI", "JUnit", "Mockito", "Keycloak",
-    ],
+    label: "Testing & Tools",
+    skills: ["JUnit", "Mockito", "Maven", "Git", "GitHub", "Postman", "IntelliJ IDEA"],
+  },
+  {
+    label: "Frontend",
+    skills: ["React", "Redux", "Next.js"],
   },
   {
     label: "Concepts",
+    wide: true,
     skills: [
-      "Microservices", "REST APIs", "GraphQL (basic)", "gRPC (basic)", "Kafka",
-      "Generative AI", "RAG", "LLM", "MCP", "OCR", "Multithreading",
-      "Java Streams", "System Design", "Distributed Systems",
-      "Agile", "Scrum", "Data Structures & Algorithms",
+      "Microservices", "REST APIs", "OOP", "Multithreading", "Collections",
+      "Design Patterns", "Distributed Systems", "Scalability", "Caching",
+      "Rate Limiting", "Fault Tolerance", "Generative AI", "RAG",
+      "Agile/Scrum", "Data Structures & Algorithms",
     ],
   },
 ];

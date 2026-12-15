@@ -2,27 +2,19 @@
 
 /**
  * SectionHeading — consistent heading block used across all sections.
- * Explicitly sets colors via inline style to avoid any CSS cascade issues.
+ * `index` renders as a small numbered eyebrow, e.g. "02 — Where I've worked".
  */
-export default function SectionHeading({ label, title, headingRef }) {
+export default function SectionHeading({ index, label, title, headingRef }) {
   return (
     <div ref={headingRef} className="reveal mb-12">
-      <p
-        className="font-mono text-[11px] tracking-[0.14em] uppercase mb-2"
-        style={{ color: "var(--text-3)" }}
-      >
-        {label}
+      <p className="font-mono text-[11px] tracking-[0.16em] uppercase mb-3 flex items-center gap-2">
+        {index && <span className="text-brand">{index}</span>}
+        {index && <span className="inline-block w-6 h-px" style={{ background: "var(--brand-border)" }} />}
+        <span style={{ color: "var(--text-3)" }}>{label}</span>
       </p>
-      <h2
-        className="text-3xl font-bold tracking-tight"
-        style={{ color: "var(--text-1)" }}
-      >
+      <h2 className="text-3xl md:text-4xl font-bold tracking-tight" style={{ color: "var(--text-1)" }}>
         {title}
       </h2>
-      <div
-        className="w-7 h-px mt-4"
-        style={{ background: "var(--border-2)" }}
-      />
     </div>
   );
 }

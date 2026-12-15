@@ -12,7 +12,7 @@ export default function Projects() {
     <section id="projects" className="py-24">
       <div className="max-w-5xl mx-auto px-6 md:px-10">
 
-        <SectionHeading label="What I've built" title="Projects" headingRef={headingRef} />
+        <SectionHeading index="03" label="What I've built" title="Projects" headingRef={headingRef} />
 
         {/* Cards */}
         <div className="space-y-6">

@@ -1,61 +1,58 @@
 "use client";
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { focusAreas } from "@/data/profile";
 import SectionHeading from "@/components/SectionHeading";
-
-const STATS = [
-  { value: "3",    label: "Years Experience" },
-  { value: "10K+", label: "Users Served" },
-  { value: "2",    label: "Startups" },
-  { value: "200+", label: "Resumes / Day Pipeline" },
-];
 
 export default function About() {
   const headingRef = useScrollReveal();
   const textRef    = useScrollReveal();
-  const statsRef   = useScrollReveal();
+  const cardsRef   = useScrollReveal();
+
+  const strong = { color: "var(--text-1)" };
 
   return (
     <section id="about" className="py-24">
       <div className="max-w-5xl mx-auto px-6 md:px-10">
-
-        <SectionHeading label="Who I am" title="About" headingRef={headingRef} />
+        <SectionHeading index="01" label="Who I am" title="About" headingRef={headingRef} />
 
         <div className="grid md:grid-cols-2 gap-12 items-start">
-
-          {/* Text */}
-          <div ref={textRef} className="reveal space-y-4">
-            <p className="leading-relaxed text-[15px]" style={{ color: "var(--text-2)" }}>
-              Full-Stack Software Engineer with{" "}
-              <span className="font-medium" style={{ color: "var(--text-1)" }}>3 years of experience</span>{" "}
-              building AI-powered products and distributed systems using Java, Spring Boot, and React.
-              Experienced in designing microservices, integrating LLMs and RAG pipelines, and shipping
-              features end-to-end with CI/CD and Docker.
+          <div ref={textRef} className="reveal space-y-4 text-[15px] leading-relaxed" style={{ color: "var(--text-2)" }}>
+            <p>
+              I&apos;m a <span className="font-medium" style={strong}>Backend Software Engineer</span> with{" "}
+              <span className="font-medium" style={strong}>3.5 years</span> of experience shipping production
+              SaaS with Java and Spring Boot.
             </p>
-            <p className="leading-relaxed text-[15px]" style={{ color: "var(--text-2)" }}>
-              I care about system design, clean architecture, and writing code that actually ships to
-              production. Delivered systems serving{" "}
-              <span className="font-medium" style={{ color: "var(--text-1)" }}>10,000+ users</span>{" "}
-              across two startups — from zero to production, end-to-end.
+            <p>
+              At <span className="font-medium" style={strong}>Wasserstoff</span>, I build bank, GST, and TDS
+              reconciliation for a multi-tenant finance platform, and for LitLaw, Git-style legal document
+              infrastructure and a real-time streaming legal AI assistant. Before that, I built compliance and KYC systems for enterprise
+              clients at <span className="font-medium" style={strong}>Rooba Finance</span>.
+            </p>
+            <p>
+              I care about the parts of backend work that don&apos;t show up in demos: fault tolerance, caching,
+              rate limiting, and systems that keep behaving under load.
+            </p>
+            <p>
+              <span className="text-brand font-medium">Currently open</span> to Java Backend / Software Engineer
+              roles in Delhi NCR, Bangalore, Hyderabad, Pune, or remote.
             </p>
           </div>
 
-          {/* Stats */}
-          <div ref={statsRef} className="reveal grid grid-cols-2 gap-3">
-            {STATS.map(({ value, label }) => (
-              <div
-                key={label}
-                className="rounded-lg p-5 border transition-colors"
-                style={{ background: "var(--surface)", borderColor: "var(--border)" }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = "var(--border-2)"}
-                onMouseLeave={e => e.currentTarget.style.borderColor = "var(--border)"}
-              >
-                <p className="text-2xl font-bold tracking-tight mb-1" style={{ color: "var(--text-1)" }}>
-                  {value}
-                </p>
-                <p className="text-xs font-mono leading-snug" style={{ color: "var(--text-3)" }}>
-                  {label}
-                </p>
+          <div ref={cardsRef} className="reveal grid sm:grid-cols-2 gap-3" style={{ transitionDelay: "0.1s" }}>
+            {focusAreas.map(({ glyph, title, text }) => (
+              <div key={title} className="card card-lift p-5">
+                <span
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg font-mono text-sm mb-4 text-brand"
+                  style={{ background: "var(--brand-soft)", border: "1px solid var(--brand-border)" }}
+                  aria-hidden="true"
+                >
+                  {glyph}
+                </span>
+                <h3 className="font-semibold text-[15px] tracking-tight mb-1.5" style={{ color: "var(--text-1)" }}>
+                  {title}
+                </h3>
+                <p className="text-[13px] leading-relaxed" style={{ color: "var(--text-3)" }}>{text}</p>
               </div>
             ))}
           </div>

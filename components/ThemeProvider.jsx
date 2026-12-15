@@ -2,20 +2,20 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-const ThemeContext = createContext({ theme: "dark", toggle: () => {} });
+const ThemeContext = createContext({ theme: "light", toggle: () => {} });
 
 export function ThemeProvider({ children }) {
   // Read the theme already applied by the inline <script> in layout.jsx
   // so initial state matches what's on the DOM — avoids any flicker.
   const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "dark";
-    return document.documentElement.getAttribute("data-theme") || "dark";
+    if (typeof window === "undefined") return "light";
+    return document.documentElement.getAttribute("data-theme") || "light";
   });
 
   // Sync DOM + localStorage whenever theme changes
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    try { localStorage.setItem("portfolio-theme-v2", theme); } catch (_) {}
+    try { localStorage.setItem("portfolio-theme-v3", theme); } catch (_) {}
   }, [theme]);
 
   const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));

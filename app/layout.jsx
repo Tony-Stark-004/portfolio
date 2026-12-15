@@ -1,14 +1,33 @@
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
+const SITE_URL = "https://adityakumar-portfolioo.netlify.app";
+const TITLE = "Aditya Kumar — Backend Software Engineer (Java, Spring Boot)";
+const DESCRIPTION =
+  "Backend Software Engineer with 3.5 years of experience building production SaaS with Java and Spring Boot: microservices, event-driven pipelines, and LLM integrations for fintech, legal-tech, and recruitment.";
+
 export const metadata = {
-  title: "Aditya Kumar — Full-Stack Engineer",
-  description:
-    "Full-Stack Software Engineer with 3 years of experience building AI-powered products and distributed systems using Java, Spring Boot, and React.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
-    "Full-Stack Engineer", "Java", "Spring Boot", "Microservices",
-    "Distributed Systems", "AI", "Spring AI", "RAG", "React", "Portfolio",
+    "Backend Software Engineer", "Java Developer", "Java", "Spring Boot", "Microservices",
+    "Hibernate", "Kafka", "RabbitMQ", "PostgreSQL", "Redis", "AWS", "Spring AI", "RAG",
+    "Aditya Kumar", "Portfolio",
   ],
+  authors: [{ name: "Aditya Kumar" }],
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Aditya Kumar",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -25,14 +44,14 @@ export default function RootLayout({ children }) {
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem('portfolio-theme-v2');
+                  var saved = localStorage.getItem('portfolio-theme-v3');
                   if (saved === 'light' || saved === 'dark') {
                     document.documentElement.setAttribute('data-theme', saved);
                   } else {
-                    document.documentElement.setAttribute('data-theme', 'dark');
+                    document.documentElement.setAttribute('data-theme', 'light');
                   }
                 } catch(e) {
-                  document.documentElement.setAttribute('data-theme', 'dark');
+                  document.documentElement.setAttribute('data-theme', 'light');
                 }
               })();
             `,
